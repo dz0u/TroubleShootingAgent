@@ -25,6 +25,7 @@ update:
 # Run the main script:
 .PHONY: run
 run:
+    conda run -n $(ENV_NAME) $(PYTHON) $(SCRIPTS_DIR)/generatedata.py
     conda run -n $(ENV_NAME) $(PYTHON) $(SCRIPTS_DIR)/main.py
 
 # Clean cache

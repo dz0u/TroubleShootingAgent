@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import IsolationForest
+from scipy.stats import zscore
 
 # Implement anomaly detection using Isolation Forest
 def detect_anomalies(data):
@@ -19,7 +20,18 @@ try:
         numeric_data = df.select_dtypes(include=[float, int]) # Only numeric columns
         df['anomaly'] = detect_anomalies(numeric_data)
 
-        print(df['anomaly'].value_counts()) # -1 denotes an anomaly
+        # Calculates z-scores to identify anomalous values per column in anomalous rows
+        z_scores = numeric_data.apply(zscore)
+
+        # Function to identify anomalous columns per row
+        def find_anomalous_columns(row,  threshold=3):
+            return [col for col in numeric_data.columns if abs(z_scores.loc[row.name, col]) > threshold]
+
+        # Applies the function to each  anoamlous row
+        df["anomalous_columns"] = df.apply(lambda row: find_anomalous_columns(row) if row["anomaly"] == -1 else [], axis=1)
+
+        # Display rows with anomalies and their anomalous columns
+        print(df[df['anomaly'] == -1][['timestamp', 'anomaly', 'anomalous_columns']])
 except pd.errors.EmptyDataError:
     print("CSV file is empty")
 except FileNotFoundError:

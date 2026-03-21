@@ -6,14 +6,14 @@ np.random.seed(42)
 
 # Generates synthetic data (if we are using a large amount of samples, uses existing data if it exists)
 datapath = "./data/syntheticdata.csv"
-num_samples = 5000
+num_samples = 1000
 do_generate = True
 try:
     df = pd.read_csv(datapath)
     if df.empty:
         print('CSV file is empty')
     else:
-        if(num_samples < 5000):
+        if(num_samples > 5000):
             do_generate = False
 except pd.errors.EmptyDataError:
     print('CSV file is empty, generating data')
