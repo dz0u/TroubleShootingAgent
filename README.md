@@ -1,8 +1,6 @@
 \# Running the project
 
-conda env create -f environment.yml
+make setup
 
-conda activate TroubleShootingAgent
-
-python src/main.py
+make run
 
